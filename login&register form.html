@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourism Company - Login & Register</title>
+  <link rel="shortcut icon" href="C:\Users\40151013\Downloads\sustainability.png" type="image/x-icon">
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center/cover;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 12px;
+      width: 350px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #0099cc;
+      border: none;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0077aa;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 10px;
+      cursor: pointer;
+      color: #0077aa;
+    }
+
+    #website {
+      display: none;
+      color: #fff;
+      text-align: center;
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="registerForm">
+    <h2>Register</h2>
+    <input type="text" id="regName" placeholder="Full Name" />
+    <input type="email" id="regEmail" placeholder="Email" />
+    <input type="password" id="regPass" placeholder="Password" />
+    <button onclick="submitRegister()">Submit</button>
+    <div class="link" onclick="showLogin()">Already have an account? Login</div>
+  </div>
+
+  <div class="container" id="loginForm" style="display:none;">
+    <h2>Login</h2>
+    <input type="email" id="logEmail" placeholder="Email" />
+    <input type="password" id="logPass" placeholder="Password" />
+    <button onclick="submitLogin()">Login</button>
+    <div class="link" onclick="showRegister()">Create a new account</div>
+  </div>
+
+  <div id="website">
+    <h1>Welcome to Horizon Travels</h1>
+    <p>Your adventure starts here! Explore the world's most beautiful destinations.</p>
+  </div>
+
+<script>
+  function showLogin() {
+    document.getElementById('registerForm').style.display = 'none';
+    document.getElementById('loginForm').style.display = 'block';
+  }
+
+  function showRegister() {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('registerForm').style.display = 'block';
+  }
+
+  function submitRegister() {
+    const name = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    const pass = document.getElementById('regPass').value;
+
+    if (name && email && pass) {
+      localStorage.setItem('userEmail', email);
+      localStorage.setItem('userPass', pass);
+      alert('Registration Successful! Now login.');
+      showLogin();
+    } else {
+      alert('Please fill all fields.');
+    }
+  }
+function submitLogin() {
+  const email = document.getElementById('logEmail').value;
+  const pass = document.getElementById('logPass').value;
+
+  const savedEmail = localStorage.getItem('userEmail');
+  const savedPass = localStorage.getItem('userPass');
+
+  if (email === savedEmail && pass === savedPass) {
+      window.location.href = "index.html"; // ← Put your site link here
+  } else {
+      alert('Incorrect email or password.');
+  }
+}
+
+  </script>
+
+</body>
+</html>
